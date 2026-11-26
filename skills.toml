@@ -291,7 +291,7 @@ agentic_zulip = ["zulip/zulip"]
 
 [profiles.writing]
 description = "Revising one's own manuscripts with coauthors and journals (private wew_skills)."
-wew_skills = ["writing/manuscript-revision"]
+wew_skills = ["writing/manuscript-revision", "writing/reader-expectations"]
 
 [profiles.humanizer]
 description = "Rewrite AI-sounding prose so it reads like the writer (blader/humanizer)."
