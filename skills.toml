@@ -134,6 +134,7 @@ wews = [
     "software-engineering/polymorphism-over-discrimination",
     "software-engineering/directed-folder-imports",
     "software-engineering/polars-first",
+    "software-engineering/stale-code-review",
 ]
 
 [profiles.python-style]

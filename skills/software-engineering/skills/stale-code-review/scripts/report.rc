@@ -1,0 +1,8 @@
+[report]
+exclude_also =
+    if TYPE_CHECKING:
+    @overload
+    @(abc\.)?abstractmethod
+    raise NotImplementedError
+    class .*\(.*Protocol.*\):
+    ^\s*\.\.\.$
