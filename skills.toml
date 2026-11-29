@@ -91,6 +91,7 @@ includes = [
     "mail",
     "zulip",
     "writing",
+    "mac",
     "humanizer",
     "ropensci",
     "posit",
@@ -292,6 +293,10 @@ agentic_zulip = ["zulip/zulip"]
 [profiles.writing]
 description = "Revising one's own manuscripts with coauthors and journals (private wew_skills)."
 wew_skills = ["writing/manuscript-revision", "writing/reader-expectations"]
+
+[profiles.mac]
+description = "Housekeeping on Witold's Mac: disk cleanup (private wew_skills)."
+wew_skills = ["mac/mac-disk-cleanup"]
 
 [profiles.humanizer]
 description = "Rewrite AI-sounding prose so it reads like the writer (blader/humanizer)."
