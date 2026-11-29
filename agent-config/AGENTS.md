@@ -80,6 +80,10 @@ For localized changes with an obvious implementation, proceed directly.
 
 When asked for a plan for an existing `TODO_<name>.md`, save the plan next to it as `PLAN_<name>.md`: same folder and name, prefix `TODO_` replaced by `PLAN_`. In plan mode, where the harness assigns its own plan file, copy the plan to that `PLAN_` file as soon as plan mode ends.
 
+# Where new skills go
+
+New skills go into [wews_skill_coordinator](/Users/wolski/projects/wews_skill_coordinator) as `skills/<category>/skills/<name>`, listed in its `skills.toml`; a skill that holds private material goes into [wew_skills](/Users/wolski/projects/wew_skills) instead, with the same layout. `coord install` links them into `~/.agents/skills` and `~/.claude/skills`; never write a skill directly into either folder.
+
 # Debugging and bug fixes
 
 Fix the root cause in the correct upstream package, layer, or file.
