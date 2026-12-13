@@ -94,6 +94,7 @@ includes = [
     "mac",
     "humanizer",
     "ropensci",
+    "pyopensci",
     "posit",
     "tidy-r",
 ]
@@ -208,6 +209,13 @@ posit = [
     "r-cli-app",
     "r-cli",
     "r-lifecycle",
+]
+
+[profiles.pyopensci]
+description = "Python package submission checks and local peer review using the pyOpenSci guidebook."
+wews = [
+    "review/pyopensci-preflight",
+    "review/pyopensci-review",
 ]
 
 [profiles.ropensci]

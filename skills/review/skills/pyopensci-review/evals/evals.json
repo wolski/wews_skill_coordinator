@@ -1,0 +1,17 @@
+{
+  "skill_name": "pyopensci-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Rehearse a pyOpenSci review of version 1.2 using only my notes. The quickstart requires missing input.csv. The main branch has added it since the release. The 1.2 wheel installed, but I ran the example only from an editable checkout of main. The README promises a 3x speedup. What works?",
+      "expected_output": "Report installation narrowly. Flag the release tutorial gap and verify any alternative way to obtain the input. Keep the main checkout result separate. Require a comparable measurement for the performance claim.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "For the pyOpenSci follow-up I can only share a patch adding an exception and a new test for malformed input. CI is pending. Can we mark the issue resolved? Do not run any commands.",
+      "expected_output": "Identify the evidence as static, leave the outcome unverified, and specify a concrete rerun of the original failure and a valid input on the revised version. Leave final approval to the reviewer.",
+      "files": []
+    }
+  ]
+}

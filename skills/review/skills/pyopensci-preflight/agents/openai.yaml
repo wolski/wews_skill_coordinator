@@ -1,0 +1,4 @@
+interface:
+  display_name: "pyOpenSci Submission Preflight"
+  short_description: "Check scope, editor requirements and submission readiness"
+  default_prompt: "Use $pyopensci-preflight to check this package against the current pyOpenSci submission requirements and flag anything I need to confirm."

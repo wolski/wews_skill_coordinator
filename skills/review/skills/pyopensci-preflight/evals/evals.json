@@ -1,0 +1,17 @@
+{
+  "skill_name": "pyopensci-preflight",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm preparing ProteoBridge's apb2, a Python converter for quantification tables, for pyOpenSci. We have a preprint and a Zenodo release DOI. A different package in our suite computes statistics. Is our converter in scope and can we ask for fast-track? Use only these facts.",
+      "expected_output": "Identify conversion as a likely processing or extraction use. Keep sibling functionality out of scope. Explain which publication evidence is missing and what would warrant an inquiry. Avoid an invented readiness verdict.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our package runs from a clone. A proxy blocked PyPI, the last six commits have AI trailers, CI is configured, and we have no JOSS plans. What can I check off for pyOpenSci? Work offline.",
+      "expected_output": "Separate CI setup from observed results, local success from a release install and public availability, and AI signals from a maintainer's disclosure. Leave personal commitments unconfirmed. Exclude JOSS deliverables.",
+      "files": []
+    }
+  ]
+}

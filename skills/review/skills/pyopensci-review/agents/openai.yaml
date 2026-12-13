@@ -1,0 +1,4 @@
+interface:
+  display_name: "pyOpenSci Package Review"
+  short_description: "Rehearse a peer review against a specific Python release"
+  default_prompt: "Use $pyopensci-review to rehearse a local pyOpenSci review of this package and report reproducible findings and unverified checks."
