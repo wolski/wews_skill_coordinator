@@ -301,7 +301,11 @@ agentic_zulip = ["zulip/zulip"]
 
 [profiles.writing]
 description = "Revising one's own manuscripts with coauthors and journals (private wew_skills)."
-wew_skills = ["writing/manuscript-revision", "writing/reader-expectations"]
+wew_skills = [
+    "writing/manuscript-revision",
+    "writing/reader-expectations",
+    "writing/prepaired-table-review",
+]
 
 [profiles.mac]
 description = "Housekeeping on Witold's Mac: disk cleanup (private wew_skills)."
