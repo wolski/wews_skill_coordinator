@@ -327,6 +327,7 @@ wews = [
     "review/multiagent-review",
     "review/verify-review-findings",
     "review/software-manuscript-review",
+    "review/qpdac-feature-scan",
 ]
 
 [profiles.meta]
