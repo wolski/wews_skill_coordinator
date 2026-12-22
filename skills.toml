@@ -97,6 +97,7 @@ includes = [
     "pyopensci",
     "posit",
     "tidy-r",
+    "julia",
 ]
 
 [profiles.python]
@@ -210,6 +211,10 @@ posit = [
     "r-cli",
     "r-lifecycle",
 ]
+
+[profiles.julia]
+description = "Julia package development: environments, persistent sessions, Aqua/JET gates, porting R code."
+wews = ["julia-development/julia-package-development"]
 
 [profiles.pyopensci]
 description = "Python package submission checks and local peer review using the pyOpenSci guidebook."
