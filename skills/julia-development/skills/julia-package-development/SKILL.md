@@ -18,6 +18,7 @@ Every `julia` process pays for loading and compiling its packages: on a DataFram
 The package's `Project.toml`:
 
 - `[compat]` for every dependency, every test-only package and `julia` itself; Aqua fails without them
+- Standard libraries carry the version of their Julia release: `LinearAlgebra = "1.13"` makes the package uninstallable on Julia 1.12 whatever `julia = "1.12"` says. Use the lowest supported version; Aqua only checks that an entry exists
 - Test-only packages in `[extras]` and `[targets] test = [...]`, not in `[deps]`
 - No `Manifest.toml` in git for a package (add it to `.gitignore`); applications commit theirs
 
@@ -69,7 +70,7 @@ isempty(JET.get_reports(report)) || exit(1)
 What the two gates caught in practice:
 
 - Aqua: no compat entry for `julia` or for the `[extras]` packages
-- JET "local variable `x` is not defined" inside a closure: the closure assigns a name the enclosing function also assigns later, so both share one boxed variable. Rename the closure's variable
+- JET "local variable `x` is not defined" inside a closure: the closure assigns a name the enclosing function also assigns later, so both share one boxed variable. Its silent form is a wrong result, not an error. Prefer top-level functions with explicit arguments over nested ones; for a one-line closure, bind what it captures with `let`
 - JET "no matching method `(::Colon)(::Int64, ::Nothing)`": `findfirst` can return `nothing`; assert `findfirst(...)::Int` or handle `nothing`
 
 ## Tests
@@ -80,16 +81,17 @@ What the two gates caught in practice:
 
 ## Verified pitfalls
 
-StatsModels formulas built from a string:
+Never build a StatsModels formula with `Core.eval(Meta.parse("@formula(...)"))`: any code in the string runs. `Meta.parse` alone does not work either, because Julia reads `A + B + A:B` as `(A + B + A):B`. Parse the string yourself, then build the terms:
 
 ```julia
-f = Core.eval(@__MODULE__, Meta.parse("StatsModels.@formula(y ~ " * rhs * ")"))
-terms = f.rhs
-# outside a model context StatsModels adds no implicit intercept
-terms = StatsModels.hasintercept(terms) || StatsModels.omitsintercept(terms) ? terms :
-        StatsModels.InterceptTerm{true}() + terms
-terms = StatsModels.MatrixTerm(terms)   # else modelcols returns a tuple, not a matrix
+rhs = (StatsModels.InterceptTerm{false}(), StatsModels.term(:A), StatsModels.InteractionTerm((StatsModels.term(:A), StatsModels.term(:B))))
+schema = StatsModels.schema((StatsModels.term(:A), StatsModels.term(:B)), data, Dict(:A => StatsModels.DummyCoding(), :B => StatsModels.DummyCoding()))
+f = StatsModels.apply_schema(StatsModels.FormulaTerm(StatsModels.ConstantTerm(0), rhs), schema, StatsModels.StatisticalModel)
+X = StatsModels.modelcols(f.rhs, data)
 ```
+
+- Always give the intercept term explicitly, `InterceptTerm{true}()` or `{false}()`
+- Pass `StatisticalModel` to `apply_schema`: without it a design with no intercept loses the first level of its factor and gives wrong estimates; with it the columns match R's `model.matrix`
 
 Treatment coding as in R: `DummyCoding()` hints for categorical columns; the reference level is the first sorted level.
 
